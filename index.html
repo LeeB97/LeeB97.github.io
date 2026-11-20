@@ -1,50 +1,826 @@
-<style>
-body {
-    background-color: rgba(0, 0, 0, 0.8);
-}
-#container {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    font-family: Arial, Helvetica, sans-serif;
-    gap: 20px;
-}
-#label {
-    font-size: 1.75em;
-    color: white;
-}
-#projects {
-    height: 2em;
-    border-radius: 20px;
-    font-size: 2em;
-    padding-left: 10px;
-    
-}
-#button {
-    height: 2em;
-    font-size: 2em;
-    border-radius: 20px;
-    border: none;
-    background-color: #eb7d34;
-    color: white;
-}
-</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0d1015" />
+    <title>LeeB97 — Projects</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+        rel="stylesheet"
+    />
+    <style>
+        :root {
+            --bg: #0d1015;
+            --bg-accent-1: rgba(235, 125, 52, 0.14);
+            --bg-accent-2: rgba(99, 102, 241, 0.1);
+            --surface: #151a22;
+            --surface-hover: #1b222d;
+            --surface-subtle: #11151c;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(235, 125, 52, 0.45);
+            --text: #f3f5f8;
+            --text-muted: #98a2b3;
+            --text-faint: #667085;
+            --accent: #eb7d34;
+            --accent-hover: #f28f4d;
+            --accent-soft: rgba(235, 125, 52, 0.14);
+            --accent-text: #ffb07a;
+            --tag-bg: rgba(255, 255, 255, 0.05);
+            --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
+            --focus-ring: 0 0 0 3px rgba(235, 125, 52, 0.35);
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+        }
 
-<div id="container">
-    <label for="projects" id="label">Choose a Project:</label>
+        [data-theme="light"] {
+            --bg: #f6f7f9;
+            --bg-accent-1: rgba(235, 125, 52, 0.12);
+            --bg-accent-2: rgba(99, 102, 241, 0.08);
+            --surface: #ffffff;
+            --surface-hover: #fffaf6;
+            --surface-subtle: #eef1f5;
+            --border: rgba(15, 23, 42, 0.09);
+            --border-hover: rgba(235, 125, 52, 0.55);
+            --text: #101828;
+            --text-muted: #475467;
+            --text-faint: #667085;
+            --accent: #d96a22;
+            --accent-hover: #c25b18;
+            --accent-soft: rgba(217, 106, 34, 0.12);
+            --accent-text: #b85312;
+            --tag-bg: rgba(15, 23, 42, 0.05);
+            --shadow: 0 10px 28px -14px rgba(15, 23, 42, 0.16);
+            --focus-ring: 0 0 0 3px rgba(217, 106, 34, 0.3);
+        }
 
-    <select name="projects" id="projects" onchange="goProject()">
-        <option value="" selected disabled>Select a project</option>
-        <option value="Novelas">Novelas</option>
-        <option value="PostListener">PostListener</option>
-    </select>
+        * {
+            box-sizing: border-box;
+        }
 
-    <button id="button" onclick="goProject()">Go</button>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100%;
+        }
 
-</div>
-<script>
-function goProject() {
-    console.log(document.getElementById('projects').value);
-    window.location.href = document.getElementById('projects').value;
-}
-</script>
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(600px circle at 12% 8%, var(--bg-accent-1), transparent 60%),
+                radial-gradient(520px circle at 88% 14%, var(--bg-accent-2), transparent 55%);
+            color: var(--text);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .page {
+            width: 100%;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 32px) 40px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-text);
+            margin-bottom: 10px;
+        }
+
+        .eyebrow-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 12px var(--accent);
+        }
+
+        h1 {
+            margin: 0;
+            font-family: "Space Grotesk", "Inter", sans-serif;
+            font-size: clamp(1.85rem, 4vw, 2.55rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.12;
+        }
+
+        .subtitle {
+            margin: 8px 0 0;
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            max-width: 56ch;
+        }
+
+        .theme-toggle {
+            flex-shrink: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease, transform 0.15s ease;
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--border-hover);
+            color: var(--text);
+            background: var(--surface-hover);
+        }
+
+        .theme-toggle:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+
+        .theme-toggle svg {
+            width: 19px;
+            height: 19px;
+        }
+
+        /* Controls bar */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .search-wrap {
+            position: relative;
+            flex: 1 1 260px;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 17px;
+            height: 17px;
+            color: var(--text-faint);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            height: 44px;
+            padding: 0 42px 0 42px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text);
+            font: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+        }
+
+        .search-input::placeholder {
+            color: var(--text-faint);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: var(--focus-ring);
+        }
+
+        .search-kbd {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-faint);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 7px;
+            pointer-events: none;
+        }
+
+        .resume-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            height: 44px;
+            padding: 0 16px;
+            border-radius: var(--radius-md);
+            background: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
+            box-shadow: 0 6px 18px -8px rgba(235, 125, 52, 0.7);
+        }
+
+        .resume-btn:hover {
+            background: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+
+        .resume-btn:focus-visible {
+            outline: none;
+            box-shadow: var(--focus-ring);
+        }
+
+        .resume-btn[hidden] {
+            display: none;
+        }
+
+        .meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 0.82rem;
+            color: var(--text-faint);
+            margin-top: -12px;
+        }
+
+        /* Project grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 18px;
+        }
+
+        .card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            padding: 22px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: inherit;
+            text-decoration: none;
+            box-shadow: var(--shadow);
+            transition:
+                transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease,
+                background-color 0.2s ease,
+                box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-hover);
+            background: var(--surface-hover);
+            box-shadow: 0 18px 36px -16px rgba(0, 0, 0, 0.55);
+        }
+
+        .card:focus-visible {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: var(--focus-ring);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent-soft);
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .card-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .card-badges {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badge {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            padding: 3px 8px;
+            border-radius: 999px;
+            background: var(--accent-soft);
+            color: var(--accent-text);
+        }
+
+        .badge-recent {
+            background: rgba(34, 197, 94, 0.14);
+            color: #4ade80;
+        }
+
+        [data-theme="light"] .badge-recent {
+            color: #15803d;
+        }
+
+        .card-shortcut {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-faint);
+            background: var(--surface-subtle);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 2px 7px;
+        }
+
+        .card-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .card-title {
+            margin: 0;
+            font-family: "Space Grotesk", "Inter", sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-path {
+            font-size: 0.78rem;
+            color: var(--text-faint);
+            font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        .card-desc {
+            margin: 4px 0 0;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .card-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border);
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 0.73rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--tag-bg);
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .card-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--accent-text);
+            white-space: nowrap;
+            transition: transform 0.18s ease;
+        }
+
+        .card:hover .card-arrow {
+            transform: translateX(3px);
+        }
+
+        /* Empty state */
+        .empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 48px 20px;
+            border-radius: var(--radius-lg);
+            border: 1px dashed var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+        }
+
+        .empty p {
+            margin: 0 0 14px;
+        }
+
+        .empty button {
+            padding: 9px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-subtle);
+            color: var(--text);
+            font: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .empty button:hover {
+            border-color: var(--border-hover);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 0.82rem;
+            color: var(--text-faint);
+        }
+
+        .shortcuts-hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .kbd {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 600;
+            padding: 1px 6px;
+            border-radius: 5px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 600px) {
+            .search-kbd,
+            .card-shortcut,
+            .shortcuts-hint {
+                display: none;
+            }
+
+            .resume-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <main class="page">
+        <header class="header">
+            <div>
+                <div class="eyebrow">
+                    <span class="eyebrow-dot" aria-hidden="true"></span>
+                    LeeB97.github.io
+                </div>
+                <h1>Projects</h1>
+                <p class="subtitle">Select a web app or experiment below to launch it directly.</p>
+            </div>
+
+            <button
+                id="themeToggle"
+                class="theme-toggle"
+                type="button"
+                aria-label="Toggle color theme"
+                title="Toggle color theme"
+            ></button>
+        </header>
+
+        <section class="controls" aria-label="Filter projects">
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input
+                    id="searchInput"
+                    class="search-input"
+                    type="search"
+                    placeholder="Filter projects by name or tag..."
+                    autocomplete="off"
+                    aria-label="Filter projects"
+                />
+                <span class="search-kbd" aria-hidden="true">/</span>
+            </div>
+
+            <a id="resumeBtn" class="resume-btn" href="#" hidden>
+                <span id="resumeLabel">Resume</span>
+                <span aria-hidden="true">&rarr;</span>
+            </a>
+        </section>
+
+        <div class="meta-row">
+            <span id="projectCount" aria-live="polite"></span>
+        </div>
+
+        <section id="projectGrid" class="grid" aria-label="Project list"></section>
+
+        <footer class="footer">
+            <span>Hosted on GitHub Pages</span>
+            <span class="shortcuts-hint">
+                Press <span class="kbd">/</span> to search, <span class="kbd">1</span>–<span class="kbd">3</span> to open
+            </span>
+        </footer>
+    </main>
+
+    <script>
+        const PROJECTS = [
+            {
+                id: "WebReaderReact",
+                name: "WebReader",
+                path: "./WebReaderReact/",
+                description: "Local-first web novel and document reader powered by Piper neural text-to-speech.",
+                tags: ["React", "Piper TTS", "Reader"],
+                badge: "New",
+                icon: "waveform"
+            },
+            {
+                id: "Novelas",
+                name: "Novelas",
+                path: "./Novelas/",
+                description: "Web novels text-to-speech reader with customizable themes, typography, and reading options.",
+                tags: ["TTS", "Reader", "PWA"],
+                icon: "book"
+            },
+            {
+                id: "PostListener",
+                name: "PostListener",
+                path: "./PostListener/",
+                description: "Experimental post listener workspace and utility prototype.",
+                tags: ["Utility", "Prototype"],
+                icon: "headphones"
+            }
+        ];
+
+        const ICONS = {
+            waveform: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 12h2"></path><path d="M6 8v8"></path><path d="M10 4v16"></path>
+                <path d="M14 7v10"></path><path d="M18 10v4"></path><path d="M22 12h-2"></path>
+            </svg>`,
+            book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path>
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path>
+            </svg>`,
+            headphones: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
+                <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z"></path>
+                <path d="M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
+            </svg>`,
+            sun: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>`,
+            moon: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>`
+        };
+
+        const STORAGE_LAST_KEY = "leeb97:lastProject";
+        const STORAGE_THEME_KEY = "leeb97:theme";
+
+        const gridEl = document.getElementById("projectGrid");
+        const searchEl = document.getElementById("searchInput");
+        const countEl = document.getElementById("projectCount");
+        const resumeBtn = document.getElementById("resumeBtn");
+        const resumeLabel = document.getElementById("resumeLabel");
+        const themeToggle = document.getElementById("themeToggle");
+
+        let visibleProjects = [...PROJECTS];
+
+        function safeStorageGet(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch {
+                return null;
+            }
+        }
+
+        function safeStorageSet(key, value) {
+            try {
+                localStorage.setItem(key, value);
+            } catch {
+                // Ignore storage errors in restricted environments
+            }
+        }
+
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            themeToggle.innerHTML = theme === "dark" ? ICONS.sun : ICONS.moon;
+            themeToggle.setAttribute(
+                "aria-label",
+                theme === "dark" ? "Switch to light theme" : "Switch to dark theme"
+            );
+            const metaTheme = document.querySelector('meta[name="theme-color"]');
+            if (metaTheme) {
+                metaTheme.setAttribute("content", theme === "dark" ? "#0d1015" : "#f6f7f9");
+            }
+        }
+
+        function initTheme() {
+            const saved = safeStorageGet(STORAGE_THEME_KEY);
+            const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+            applyTheme(saved || preferred);
+
+            themeToggle.addEventListener("click", () => {
+                const current = document.documentElement.getAttribute("data-theme") || "dark";
+                const next = current === "dark" ? "light" : "dark";
+                safeStorageSet(STORAGE_THEME_KEY, next);
+                applyTheme(next);
+            });
+        }
+
+        function initResumeButton() {
+            const lastId = safeStorageGet(STORAGE_LAST_KEY);
+            const lastProject = PROJECTS.find((p) => p.id === lastId);
+            if (!lastProject) {
+                resumeBtn.hidden = true;
+                return;
+            }
+            resumeBtn.href = lastProject.path;
+            resumeLabel.textContent = `Resume ${lastProject.name}`;
+            resumeBtn.hidden = false;
+        }
+
+        function renderProjects(query = "") {
+            const q = query.trim().toLowerCase();
+            const lastId = safeStorageGet(STORAGE_LAST_KEY);
+
+            visibleProjects = PROJECTS.filter((project) => {
+                if (!q) return true;
+                const haystack = [
+                    project.name,
+                    project.id,
+                    project.description,
+                    ...project.tags
+                ]
+                    .join(" ")
+                    .toLowerCase();
+                return haystack.includes(q);
+            });
+
+            countEl.textContent =
+                visibleProjects.length === PROJECTS.length
+                    ? `${PROJECTS.length} projects`
+                    : `Showing ${visibleProjects.length} of ${PROJECTS.length} projects`;
+
+            if (visibleProjects.length === 0) {
+                gridEl.innerHTML = `
+                    <div class="empty">
+                        <p>No projects match "<strong>${query.replace(/[<>&"]/g, "")}</strong>".</p>
+                        <button type="button" id="clearSearchBtn">Clear search</button>
+                    </div>
+                `;
+                document.getElementById("clearSearchBtn").addEventListener("click", () => {
+                    searchEl.value = "";
+                    renderProjects("");
+                    searchEl.focus();
+                });
+                return;
+            }
+
+            gridEl.innerHTML = visibleProjects
+                .map((project, index) => {
+                    const isRecent = project.id === lastId;
+                    const shortcut = index < 9 ? `<span class="card-shortcut" aria-hidden="true">${index + 1}</span>` : "";
+                    const badges = [
+                        project.badge ? `<span class="badge">${project.badge}</span>` : "",
+                        isRecent ? `<span class="badge badge-recent">Last opened</span>` : ""
+                    ]
+                        .filter(Boolean)
+                        .join("");
+
+                    const tagsHtml = project.tags
+                        .map((tag) => `<span class="tag">${tag}</span>`)
+                        .join("");
+
+                    return `
+                        <a class="card" href="${project.path}" data-project-id="${project.id}">
+                            <div class="card-top">
+                                <span class="card-icon">${ICONS[project.icon] || ICONS.book}</span>
+                                <div class="card-badges">
+                                    ${badges}
+                                    ${shortcut}
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <h2 class="card-title">${project.name}</h2>
+                                <span class="card-path">/${project.id}/</span>
+                                <p class="card-desc">${project.description}</p>
+                            </div>
+                            <div class="card-footer">
+                                <div class="tags">${tagsHtml}</div>
+                                <span class="card-arrow">Open <span aria-hidden="true">&rarr;</span></span>
+                            </div>
+                        </a>
+                    `;
+                })
+                .join("");
+
+            gridEl.querySelectorAll(".card").forEach((card) => {
+                card.addEventListener("click", () => {
+                    safeStorageSet(STORAGE_LAST_KEY, card.dataset.projectId);
+                });
+            });
+        }
+
+        searchEl.addEventListener("input", (event) => {
+            renderProjects(event.target.value);
+        });
+
+        document.addEventListener("keydown", (event) => {
+            const activeTag = document.activeElement?.tagName;
+            const isTyping = activeTag === "INPUT" || activeTag === "TEXTAREA";
+
+            if (event.key === "/" && !isTyping) {
+                event.preventDefault();
+                searchEl.focus();
+                return;
+            }
+
+            if (event.key === "Escape" && isTyping) {
+                searchEl.value = "";
+                renderProjects("");
+                searchEl.blur();
+                return;
+            }
+
+            if (!isTyping && !event.metaKey && !event.ctrlKey && !event.altKey) {
+                const idx = Number(event.key) - 1;
+                if (idx >= 0 && idx < visibleProjects.length) {
+                    const target = visibleProjects[idx];
+                    safeStorageSet(STORAGE_LAST_KEY, target.id);
+                    window.location.href = target.path;
+                }
+            }
+        });
+
+        initTheme();
+        initResumeButton();
+        renderProjects();
+    </script>
+</body>
+</html>
